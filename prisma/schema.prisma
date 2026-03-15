@@ -4,10 +4,31 @@
 // Get a free hosted Postgres database in seconds: `npx create-db`
 
 generator client {
-  provider = "prisma-client"
-  output   = "../generated/prisma"
+  provider = "prisma-client-js"
 }
 
 datasource db {
   provider = "postgresql"
+}
+
+model User{
+  //id của user @default(autoincrement()): tự động tăng id
+  id Int @id @default(autoincrement())
+  createAt DateTime @default(now())
+  updateAt DateTime @updatedAt
+  email String 
+  hash String
+
+
+  firstName String?
+  lastName String?
+}
+model Bookmark{
+  id Int @id @default(autoincrement()) 
+  createAt DateTime @default(now())
+  updateAt DateTime @updatedAt
+
+  title String
+  description String?
+  link String
 }
